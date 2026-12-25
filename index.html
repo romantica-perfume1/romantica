@@ -253,7 +253,21 @@ if(d.p!=null)cart[d.p].q++;if(d.m!=null&&--cart[d.m].q<1)cart.splice(d.m,1);if(d
 const cartOpen=o=>{$('#drawer').classList.toggle('open',o);$('#scrim').classList.toggle('open',o);if(o)$('#closeCart').focus()};
 $('#openCart').onclick=()=>cartOpen(true);$('#closeCart').onclick=$('#scrim').onclick=()=>cartOpen(false);
 addEventListener('keydown',e=>e.key==='Escape'&&cartOpen(false));
-$('#checkout').onclick=()=>{if(cart.length&&!$('#of').reportValidity())return;$('#msg').textContent=cart.length&&$('#gf').checked&&$('#gm').value.trim()?'تمام، طلبك ورسالتك وصلوا. (ده طلب تجريبي)':cart.length?'شكرًا، طلبك وصل. (ده طلب تجريبي)':'حط برفان في السلة الأول.'};
+/* Orders -> Google Sheets: paste your Apps Script /exec URL between the quotes */
+const ORDER_URL='';
+$('#checkout').onclick=async()=>{const m=$('#msg'),btn=$('#checkout'),f=$('#of');
+if(!cart.length){m.textContent='حط برفان في السلة الأول.';return}
+if(!f.reportValidity())return;
+if(!ORDER_URL){m.textContent='الطلبات لسه مش مفعّلة.';return}
+const gift=$('#gf').checked,order={name:f.elements.n.value.trim(),phone:f.elements.t.value.trim(),address:f.elements.a.value.trim(),
+items:cart.map(i=>`${i.q} × ${$$$[i.id].n} (${i.s}) = ${money(i.q*i.pr)}`).join('\n'),total:$('#tot').textContent,
+gift:gift?('تغليف هدية'+($('#gm').value.trim()?': '+$('#gm').value.trim():'')):'لا'};
+btn.disabled=true;m.textContent='بنبعت طلبك…';
+try{const r=await fetch(ORDER_URL,{method:'POST',body:JSON.stringify(order)});
+if(!r.ok||(await r.text()).trim()!=='ok')throw 0;
+cart=[];f.reset();$('#gf').checked=false;$('#gm').value='';$('#gm').hidden=true;renderCart();m.textContent='شكرًا، طلبك وصل. هنكلمك للتأكيد.'}
+catch(e){m.textContent='حصلت مشكلة والطلب ما اتأكدش. جرّب تاني أو كلّمنا.'}
+btn.disabled=false};
 $('#nl').onsubmit=e=>{e.preventDefault();$('#nlm').textContent='نورتنا! هتوصلك رسالة قريب.';e.target.reset()};
 /* PDP */
 function pdp(id){const p=$$$[id];if(!p)return false;let sz='50 مل',q=1;const pdpE=$('#pdp');pdpE.style.setProperty('--pbg',`${p.c[1]}33`);
