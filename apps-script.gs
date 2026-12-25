@@ -1,6 +1,6 @@
-// Paste below your existing order code in Apps Script, then
-// Deploy > Manage deployments > Edit > Version: New version (keeps the same URL).
-// If your script already has a doGet, merge the two.
+// Deploy this project as a Google Apps Script web app. If you already have a
+// doPost order handler, merge the appendRow + notify lines into that handler.
+// After edits: Deploy > Manage deployments > Edit > Version: New version.
 // Add a tab named "Ratings" with a header row: product id | stars
 // product ids: noir, rose, desire, velvet. Enter only ratings real buyers gave you.
 const NAMES = {'رومانتيكا نوار':'noir','روز إيتيرنيل':'rose','رغبة منتصف الليل':'desire','زهرة المخمل':'velvet'};
@@ -35,10 +35,33 @@ function doGet() {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-// ---- Order alerts: email + WhatsApp ----
+// Accept the JSON sent by the website, save it, then alert the shop owner.
+function doPost(e) {
+  try {
+    const o = JSON.parse(e.postData.contents);
+    if (!o.name || !o.phone || !o.address || !o.items || !o.total) {
+      throw new Error('Missing required order fields');
+    }
+
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    sheet.appendRow([new Date(), o.name, o.phone, o.address, o.items, o.total, o.gift || 'لا']);
+    const orderId = sheet.getLastRow();
+
+    // Alert failures must not undo a successfully saved order.
+    notify(o);
+    return ContentService.createTextOutput('ok:' + orderId)
+      .setMimeType(ContentService.MimeType.TEXT);
+  } catch (err) {
+    console.error(err);
+    return ContentService.createTextOutput('error')
+      .setMimeType(ContentService.MimeType.TEXT);
+  }
+}
+
+// ---- Order alerts: email + Telegram ----
 const MY_EMAIL = 'kirito.222233334444@gmail.com';
-const MY_WHATSAPP = '+201009815400';
-const CALLMEBOT_KEY = ''; // paste the key the CallMeBot bot sends you
+const TELEGRAM_BOT_TOKEN = ''; // token from BotFather; keep private in Apps Script
+const TELEGRAM_CHAT_ID = ''; // your Telegram chat ID
 
 function notify(o) {
   const text = 'طلب جديد من رومانتيكا\n' +
@@ -50,10 +73,20 @@ function notify(o) {
     MailApp.sendEmail(MY_EMAIL, 'طلب جديد - ' + o.total, text);
   } catch (err) { console.error(err); }
 
-  if (!CALLMEBOT_KEY) return;
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+    console.warn('Telegram alert skipped: set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID first.');
+    return;
+  }
   try {
-    UrlFetchApp.fetch('https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent(MY_WHATSAPP) +
-      '&text=' + encodeURIComponent(text) + '&apikey=' + CALLMEBOT_KEY);
+    const response = UrlFetchApp.fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage', {
+      method: 'post',
+      contentType: 'application/json',
+      payload: JSON.stringify({chat_id: TELEGRAM_CHAT_ID, text: text}),
+      muteHttpExceptions: true
+    });
+    if (response.getResponseCode() < 200 || response.getResponseCode() >= 300) {
+      throw new Error('Telegram returned HTTP ' + response.getResponseCode() + ': ' + response.getContentText());
+    }
   } catch (err) { console.error(err); }
 }
 
