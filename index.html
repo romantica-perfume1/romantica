@@ -254,7 +254,7 @@ const cartOpen=o=>{$('#drawer').classList.toggle('open',o);$('#scrim').classList
 $('#openCart').onclick=()=>cartOpen(true);$('#closeCart').onclick=$('#scrim').onclick=()=>cartOpen(false);
 addEventListener('keydown',e=>e.key==='Escape'&&cartOpen(false));
 /* Orders -> Google Sheets: paste your Apps Script /exec URL between the quotes */
-const ORDER_URL='https://script.google.com/macros/s/AKfycbzxKwBtKg_ss_E6Xf6YaWOmYolD5el3gFr8TaPjdJcQEBXuEN1aqQDAOxnhpGi0_F1gVQ/exec';
+const ORDER_URL='';
 $('#checkout').onclick=async()=>{const m=$('#msg'),btn=$('#checkout'),f=$('#of');
 if(!cart.length){m.textContent='حط برفان في السلة الأول.';return}
 if(!f.reportValidity())return;
@@ -264,8 +264,8 @@ items:cart.map(i=>`${i.q} × ${$$$[i.id].n} (${i.s}) = ${money(i.q*i.pr)}`).join
 gift:gift?('تغليف هدية'+($('#gm').value.trim()?': '+$('#gm').value.trim():'')):'لا'};
 btn.disabled=true;m.textContent='بنبعت طلبك…';
 try{const r=await fetch(ORDER_URL,{method:'POST',body:JSON.stringify(order)});
-const res=(await r.text()).trim().match(/^ok(?::(.+))?$/);if(!r.ok||!res)throw 0;
-cart=[];f.reset();$('#gf').checked=false;$('#gm').value='';$('#gm').hidden=true;renderCart();m.textContent='شكرًا، طلبك وصل.'+(res[1]?' رقم الطلب: '+res[1]+'.':'')+' هنكلمك للتأكيد.'}
+if(!r.ok||(await r.text()).trim()!=='ok')throw 0;
+cart=[];f.reset();$('#gf').checked=false;$('#gm').value='';$('#gm').hidden=true;renderCart();m.textContent='شكرًا، طلبك وصل. هنكلمك للتأكيد.'}
 catch(e){m.textContent='حصلت مشكلة والطلب ما اتأكدش. جرّب تاني أو كلّمنا.'}
 btn.disabled=false};
 $('#nl').onsubmit=e=>{e.preventDefault();$('#nlm').textContent='نورتنا! هتوصلك رسالة قريب.';e.target.reset()};
