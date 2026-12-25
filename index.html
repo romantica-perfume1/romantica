@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8">
 <title>رومانتيكا ROMANTICA — دار العطور الفاخرة</title>
-<meta name="claude:search" content="موقع باللغة العربية لدار العطور الفاخرة رومانتيكا: رحلة تمرير سينمائية، أربعة عطور، صفحات منتجات، استشارة لاختيار عطرك، المكونات، وسلة تسوق تعمل. ألوان العنابي والعاجي والذهبي الشامبانيا بأجواء حملات العطور الراقية.">
+<meta name="claude:search" content="موقع باللغة العربية لدار العطور الفاخرة رومانتيكا: أربعة عطور، صفحات منتجات، استشارة لاختيار عطرك، وسلة تسوق تعمل. ألوان العنابي والعاجي والذهبي الشامبانيا بأجواء حملات العطور الراقية.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:wght@300;500&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -155,11 +155,13 @@ em,.eyebrow,.card .fam,.card .pr span,.notes small,.pd .price,.back,#hr,.it smal
 .tiles .opt span{font-size:2.2rem}
 .qback{display:block;margin:1rem auto 0;text-decoration:underline;color:var(--wine)}
 .res svg{width:150px;margin:auto;display:block}.res .btn{width:100%;margin-top:1rem;font-size:1.1rem}
+.rate{font-size:.85rem;color:var(--wine);margin-bottom:.4rem}.rate:empty{display:none}
+#pop{position:fixed;right:1rem;bottom:6rem;z-index:65;display:flex;gap:1rem;align-items:center;max-width:calc(100% - 2rem);background:#fff;color:var(--ink);border:1px solid #eadfce;border-radius:1rem;padding:.8rem 1rem;font-size:.85rem;box-shadow:0 10px 30px -12px #4a0e1f66}#pop[hidden]{display:none}
 </style></head>
 <body>
 <div id="prog"></div><div id="cur"></div><div id="pre"><span>ROMANTICA</span></div>
 <nav aria-label="القائمة الرئيسية"><a class="logo" href="#top" aria-label="الصفحة الرئيسية">ROMANTICA</a>
-<div class="links"><a href="#collection">المجموعة</a><a href="#art">قصتنا</a><a href="#discover">اعرف برفانك</a><a href="#ingredients">المكونات</a></div>
+<div class="links"><a href="#collection">المجموعة</a><a href="#discover">اعرف برفانك</a></div>
 <button class="cartbtn" id="openCart" aria-label="فتح السلة">السلة <b id="cc">0</b></button></nav>
 
 <main id="home">
@@ -171,36 +173,15 @@ em,.eyebrow,.card .fam,.card .pr span,.notes small,.pd .price,.back,#hr,.it smal
 <div class="bottle-wrap" id="heroBottle"></div></div>
 <div class="scrollcue">انزل تحت</div></section>
 
-<section id="collection"><div class="head"><div><p class="eyebrow">الفصل الثاني</p><h2>نقّي برفانك</h2></div><p class="rv" style="max-width:22rem">أربع برفانات، وكل واحد ليه مود.<br><a id="hr" href="#collection" style="color:var(--gold);border-bottom:1px solid var(--gold)"></a></p></div>
+<section id="collection"><div class="head"><div><h2>نقّي برفانك</h2></div><p class="rv" style="max-width:22rem">أربع برفانات، وكل واحد ليه مود.<br><a id="hr" href="#collection" style="color:var(--gold);border-bottom:1px solid var(--gold)"></a></p></div>
 <div class="grid" id="grid"></div></section>
 
 <section id="discover"><h2>محتار؟ ٣ دوسات ونقولك</h2>
 <div class="q" id="quiz" aria-live="polite"></div></section>
 
-<div class="mq" aria-hidden="true"><div id="mqt"></div></div>
-<section id="intro"><p class="eyebrow">الفصل الأول</p>
-<h2 class="split">مش مجرد برفان.<br><em>ده إحساس ما يتنسيش.</em></h2>
-<div class="row"><p class="rv">كل برفان من رومانتيكا معمول على مهله، بإيد خبيرة وبكميات قليلة، عشان ريحته تفضل في البال حتى بعد ما تمشي.</p><div class="mask" id="mask"><div id="maskB"></div></div></div></section>
-
-<section id="art"><div class="art"><div class="ph"><div id="parB" class="par"></div></div>
-<div><p class="eyebrow">الفصل الثالث · فن العطر</p><h2 class="split">كل برفان وليه حكاية. <em>إيه حكايتك إنت؟</em></h2>
-<p class="rv">بنعمل ريحة من الذكريات: وردة وقت المغرب، جاكيت دافي، جواب عمره ما اتبعت. نفَس واحد يرجّعلك ليلة كاملة.</p></div></div></section>
-
-<section id="ingredients"><div class="head"><div><p class="eyebrow">الفصل الخامس</p><h2>المكونات</h2></div><p class="rv" style="max-width:22rem">خامات نادرة بتتقطف في أحسن وقتها وبنحافظ عليها في كل خطوة.</p></div>
-<div class="ing" id="ing"></div></section>
-
-<section id="exp"><div class="head"><div><p class="eyebrow">الفصل السادس</p><h2>تجربة رومانتيكا</h2></div></div>
-<div class="track" id="track"></div></section>
-
-<section id="statement"><h2 class="split">إحنا مش بنعمل برفانات.<br><em>إحنا بنعمل ذكريات.</em></h2></section>
-
-<section id="memories"><p class="eyebrow" style="color:var(--wine)">جدار الذكريات</p><h2 class="split">كل ذكرى وليها ريحة. <em style="color:var(--wine)">ذكرياتك ريحتها إيه؟</em></h2>
-<div class="mwrap"><div class="mf"><textarea id="mt" maxlength="120" placeholder="احكي ذكرى في سطر أو اتنين…" aria-label="ذكراك"></textarea><div id="mp"></div><button class="btn" id="ms">علّق ذكرتك</button></div><div class="mg" id="mg" aria-live="polite"></div></div></section>
-<section id="final"><p class="eyebrow" style="color:var(--wine)">دورك بقى</p><h2 class="split">لاقي البرفان اللي <em>يشبهك.</em></h2><a class="btn mag" href="#collection">اتفرج على رومانتيكا</a></section>
-
 <footer id="contact"><div class="fgrid">
 <div><div class="logo">ROMANTICA</div><p style="margin-top:1rem;font-size:.85rem;color:var(--blush)">البرفان لغة الحب.</p></div>
-<div><h4>استكشف</h4><ul><li><a href="#collection">المجموعة</a></li><li><a href="#discover">اكتشف بصمتك</a></li><li><a href="#ingredients">المكونات</a></li><li><a href="#art">قصتنا</a></li></ul></div>
+<div><h4>استكشف</h4><ul><li><a href="#collection">المجموعة</a></li><li><a href="#discover">اكتشف بصمتك</a></li></ul></div>
 <div><h4>تواصل معنا</h4><ul><li><a href="mailto:hello@romantica.example">hello@romantica.example</a></li><li>+20 100 000 0000</li><li>القاهرة · باريس · دبي</li><li><a href="https://instagram.com" target="_blank" rel="noopener">إنستغرام</a> · <a href="https://pinterest.com" target="_blank" rel="noopener">بينترست</a></li></ul></div>
 <div><h4>خلّيك على تواصل</h4><form class="nl" id="nl"><input type="email" required placeholder="الإيميل بتاعك" aria-label="البريد الإلكتروني"><button>انضم</button></form><div id="nlm" style="font-size:.8rem;color:var(--gold);margin-top:.6rem" aria-live="polite"></div></div>
 </div><p class="copy">© ٢٠٢٦ رومانتيكا للعطور. جميع الحقوق محفوظة.</p></footer>
@@ -208,6 +189,7 @@ em,.eyebrow,.card .fam,.card .pr span,.notes small,.pd .price,.back,#hr,.it smal
 
 <section id="pdp" aria-live="polite"></section>
 
+<div id="pop" role="status" hidden><a id="popt" href="#collection"></a><button id="popx" aria-label="إغلاق">✕</button></div>
 <div id="bar"><a class="btn fill" id="barb" href="#collection">اشتري دلوقتي</a></div>
 <div id="scrim"></div>
 <aside id="drawer" aria-label="سلة التسوق"><header><h3>سلتك</h3><button id="closeCart" aria-label="إغلاق السلة">✕</button></header>
@@ -232,17 +214,13 @@ let gid=0;
 function bottle(c,gold='#c9a96a'){const i=++gid;return `<svg viewBox="0 0 200 320" aria-hidden="true"><defs><linearGradient id="a${i}" x1="0" x2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset=".5" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient><linearGradient id="g${i}" x1="0" x2="1"><stop offset="0" stop-color="#8a6d3b"/><stop offset=".5" stop-color="#f3dfa6"/><stop offset="1" stop-color="#8a6d3b"/></linearGradient></defs><rect x="82" y="14" width="36" height="46" rx="3" fill="url(#g${i})"/><rect x="88" y="60" width="24" height="16" fill="#8a6d3b"/><rect x="30" y="76" width="140" height="228" rx="20" fill="url(#a${i})" stroke="${gold}" stroke-opacity=".6"/><rect x="42" y="88" width="14" height="204" rx="7" fill="#fff" opacity=".22"/><rect x="62" y="150" width="76" height="90" fill="none" stroke="${gold}" stroke-opacity=".7"/><text x="100" y="188" text-anchor="middle" font-family="Georgia,serif" font-size="11" letter-spacing="3" fill="${gold}">ROMANTICA</text><line x1="76" y1="200" x2="124" y2="200" stroke="${gold}" stroke-opacity=".6"/><text x="100" y="218" text-anchor="middle" font-family="Georgia,serif" font-size="7" letter-spacing="2" fill="${gold}">عطر</text><ellipse cx="100" cy="306" rx="78" ry="6" fill="#000" opacity=".35"/></svg>`}
 const $$$=P.reduce((o,p)=>(o[p.id]=p,o),{});
 /* Hero + decor bottles */
-$('#heroBottle').innerHTML=bottle(P[0].c);$('#maskB').innerHTML=bottle(['#6b1630','#2a0a14']);$('#parB').innerHTML=bottle(P[1].c);
+$('#heroBottle').innerHTML=bottle(P[0].c);
+/* Real ratings and recent orders, from the Google Sheet */
+let FEED={ratings:{},sales:[]};
+function stars(id){const r=FEED.ratings[id];if(!r||!r.count)return'';const n=Math.round(r.avg);return `<span aria-hidden="true">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span> ${r.avg.toFixed(1)} من 5 (${r.count} تقييم)`}
 /* Cards */
-const card=p=>`<a class="card" href="#p-${p.id}" ><div class="bw">${bottle(p.c)}</div><h3>${p.n}</h3><div class="fam">${p.f}</div><p>${p.d}</p><div class="pr">$${p.p}<span>50 مل، التفاصيل ←</span></div><button class="btn fill quick" data-add="${p.id}">حط في السلة</button></a>`;
+const card=p=>`<a class="card" href="#p-${p.id}" ><div class="bw">${bottle(p.c)}</div><h3>${p.n}</h3><div class="fam">${p.f}</div><div class="rate" data-rate="${p.id}">${stars(p.id)}</div><p>${p.d}</p><div class="pr">$${p.p}<span>50 مل، التفاصيل ←</span></div><button class="btn fill quick" data-add="${p.id}">حط في السلة</button></a>`;
 $('#grid').innerHTML=P.map(card).join('');
-/* Ingredients & scenes */
-const I=[['Bulgarian Rose','Damask · Dawn harvest','#a8475d,#3a0a18'],['Vanilla','Bourbon · Madagascar','#c9a96a,#4a2c0c'],['Amber','Resin · Warm & golden','#d79a4a,#3d1d06'],['Oud','Agarwood · Aged 10 years','#4a2a1a,#0b0506'],['Jasmine','Grandiflorum · Night bloom','#f4ece0,#8a6d5c'],['Sandalwood','Mysore · Creamy & soft','#c8a07c,#3d2414']];
-const IA=[['الورد البلغاري','يُقطف عند الفجر'],['الفانيليا','مدغشقر الفاخرة'],['العنبر','دافئ وذهبي'],['العود','معتّق عشر سنوات'],['الياسمين','يتفتح ليلًا'],['خشب الصندل','ناعم وكريمي']];I.forEach((r,i)=>{r[0]=IA[i][0];r[1]=IA[i][1]});
-$('#ing').innerHTML=I.map(([n,s,g])=>`<div class="rv" style="--g:radial-gradient(circle at 40% 35%,${g.split(',')[0]}cc,${g.split(',')[1]} 80%)"><span><b>${n}</b><small>${s}</small></span></div>`).join('');
-const S=[['An evening on the terrace, rose and candlelight.','#7a1230,#1a0710'],['Silk, sunlight, and the first page of a love letter.','#e8c4c088,#4a0e1f'],['Rain on a Paris window. Someone is waiting.','#3a2a3a,#0b0506'],['The last dance, the longest goodbye.','#c9a96a66,#2a0a14']];
-const SA=['أمسية على الشرفة، ورد وضوء شموع.','حرير وشمس وأولى صفحات رسالة حب.','مطر على نافذة في باريس. شخصٌ ما ينتظر.','الرقصة الأخيرة، والوداع الأطول.'];S.forEach((r,i)=>r[0]=SA[i]);
-$('#track').innerHTML=S.map(([t,g])=>`<div class="scene" style="--g:linear-gradient(160deg,${g.split(',')[0]},${g.split(',')[1]})"><p>${t}</p></div>`).join('');
 /* Cart */
 let cart=[];const money=n=>'$'+n.toLocaleString();
 function renderCart(){const n=cart.reduce((a,i)=>a+i.q,0);$('#of').hidden=!n;$('#msg').textContent='';$('#cc').textContent=n;
@@ -254,7 +232,7 @@ const cartOpen=o=>{$('#drawer').classList.toggle('open',o);$('#scrim').classList
 $('#openCart').onclick=()=>cartOpen(true);$('#closeCart').onclick=$('#scrim').onclick=()=>cartOpen(false);
 addEventListener('keydown',e=>e.key==='Escape'&&cartOpen(false));
 /* Orders -> Google Sheets: paste your Apps Script /exec URL between the quotes */
-const ORDER_URL='';
+const ORDER_URL='https://script.google.com/macros/s/AKfycbzxKwBtKg_ss_E6Xf6YaWOmYolD5el3gFr8TaPjdJcQEBXuEN1aqQDAOxnhpGi0_F1gVQ/exec';
 $('#checkout').onclick=async()=>{const m=$('#msg'),btn=$('#checkout'),f=$('#of');
 if(!cart.length){m.textContent='حط برفان في السلة الأول.';return}
 if(!f.reportValidity())return;
@@ -264,15 +242,28 @@ items:cart.map(i=>`${i.q} × ${$$$[i.id].n} (${i.s}) = ${money(i.q*i.pr)}`).join
 gift:gift?('تغليف هدية'+($('#gm').value.trim()?': '+$('#gm').value.trim():'')):'لا'};
 btn.disabled=true;m.textContent='بنبعت طلبك…';
 try{const r=await fetch(ORDER_URL,{method:'POST',body:JSON.stringify(order)});
-if(!r.ok||(await r.text()).trim()!=='ok')throw 0;
-cart=[];f.reset();$('#gf').checked=false;$('#gm').value='';$('#gm').hidden=true;renderCart();m.textContent='شكرًا، طلبك وصل. هنكلمك للتأكيد.'}
+const res=(await r.text()).trim().match(/^ok(?::(.+))?$/);if(!r.ok||!res)throw 0;
+cart=[];f.reset();$('#gf').checked=false;$('#gm').value='';$('#gm').hidden=true;renderCart();m.textContent='شكرًا، طلبك وصل.'+(res[1]?' رقم الطلب: '+res[1]+'.':'')+' هنكلمك للتأكيد.'}
 catch(e){m.textContent='حصلت مشكلة والطلب ما اتأكدش. جرّب تاني أو كلّمنا.'}
 btn.disabled=false};
 $('#nl').onsubmit=e=>{e.preventDefault();$('#nlm').textContent='نورتنا! هتوصلك رسالة قريب.';e.target.reset()};
+/* Recent-order pop-ups: only real orders, no customer details */
+const ago=t=>{const m=Math.max(1,Math.round((Date.now()-t)/6e4)),f=new Intl.RelativeTimeFormat('ar-EG',{numeric:'auto'});return m<60?f.format(-m,'minute'):m<1440?f.format(-Math.round(m/60),'hour'):f.format(-Math.round(m/1440),'day')};
+/* One pop-up a minute: real orders (each shown once) alternating with true tips */
+const TIPS=[['محتار؟ ٣ أسئلة ونرشحلك برفانك.','#discover'],['هدية لحد بتحبه؟ لفّ ورسالة حب (+12$) من السلة.','#collection'],['خلّي الإزازة باسمك (+15$) من صفحة البرفان.','#collection'],['أربع برفانات وأسعارهم من 175$.','#collection']];
+const DEMO=new URLSearchParams(location.search).has('demo');
+let tip=0,sale=0,turn=0,timer;
+function popup(){const el=$('#pop'),a=$('#popt'),q=FEED.sales.filter(x=>$$$[x.id]);let m;
+if(DEMO){const p=P[sale%P.length];m=['مثال تجريبي (مش طلب حقيقي): '+p.n+'، '+['30 مل','50 مل','100 مل'][sale%3],'#p-'+p.id];sale++}
+else if(turn++%2&&sale<q.length){const x=q[sale++];m=['طلب حديث: '+$$$[x.id].n+'، '+ago(x.t),'#p-'+x.id]}else m=TIPS[tip++%TIPS.length];
+if(!$('#drawer').classList.contains('open')){a.textContent=m[0];a.href=m[1];el.hidden=false;setTimeout(()=>el.hidden=true,7000)}
+timer=setTimeout(popup,60000)}
+$('#popx').onclick=()=>{$('#pop').hidden=true;clearTimeout(timer)};$('#popt').onclick=()=>$('#pop').hidden=true;timer=setTimeout(popup,DEMO?3000:15000);
+fetch(ORDER_URL+'?feed=1').then(r=>r.json()).then(d=>{if(!d.ratings||!d.sales)return;FEED=d;$$('[data-rate]').forEach(e=>e.innerHTML=stars(e.dataset.rate))}).catch(()=>{});
 /* PDP */
 function pdp(id){const p=$$$[id];if(!p)return false;let sz='50 مل',q=1;const pdpE=$('#pdp');pdpE.style.setProperty('--pbg',`${p.c[1]}33`);
 const price=()=>p.p+SZ[sz];
-pdpE.innerHTML=`<a class="back" href="#collection">→ المجموعة</a><div class="pd"><div class="vis">${bottle(p.c)}</div><div><p class="eyebrow">${p.f}</p><h1>${p.n}</h1><p class="d">${p.long}</p><div class="price" id="pp">${money(price())}</div>
+pdpE.innerHTML=`<a class="back" href="#collection">→ المجموعة</a><div class="pd"><div class="vis">${bottle(p.c)}</div><div><p class="eyebrow">${p.f}</p><h1>${p.n}</h1><div class="rate" data-rate="${id}">${stars(id)}</div><p class="d">${p.long}</p><div class="price" id="pp">${money(price())}</div>
 <div class="notes"><div><small>النفحة العليا</small>${p.t}</div><div><small>القلب</small>${p.m}</div><div><small>القاعدة</small>${p.b}</div></div>
 <small class="eyebrow">الحجم</small><div class="sizes">${Object.keys(SZ).map(s=>`<button class="sz" aria-pressed="${s===sz}">${s}</button>`).join('')}</div>
 <label class="eyebrow" for="eng">اكتب اسمك على الإزازة (+15$)</label><input id="eng" class="engi" maxlength="14" placeholder="مثال: ليلى"><div class="buy"><div class="qty"><button id="qm" aria-label="إنقاص الكمية">−</button><span id="qn">1</span><button id="qp" aria-label="زيادة الكمية">+</button></div><button class="btn fill" id="add">حط في السلة</button></div></div></div>
@@ -303,10 +294,6 @@ gsap.from('#heroBottle svg',{opacity:0,scale:.85,y:60,duration:2.2,delay:.1,ease
 gsap.to('#heroBottle svg',{y:-14,duration:3,yoyo:true,repeat:-1,ease:'sine.inOut'});
 gsap.to('#heroBottle',{yPercent:-12,scrollTrigger:{trigger:'#hero',scrub:true,start:'top top',end:'bottom top'}});
 $$('.rv,.eyebrow').forEach(e=>gsap.from(e,{opacity:0,y:50,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:e,start:'top 88%'}}));
-gsap.fromTo('#mask',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0 round 140px 140px 0 0)',duration:1.6,ease:'power3.inOut',scrollTrigger:{trigger:'#mask',start:'top 85%'}});
-gsap.to('#parB',{yPercent:14,scrollTrigger:{trigger:'#art',scrub:true}});
-const tr=$('#track');const dist=()=>tr.scrollWidth-innerWidth;
-if(innerWidth>820)gsap.to(tr,{x:()=>dist(),ease:'none',scrollTrigger:{trigger:'#exp',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,invalidateOnRefresh:true}});
 gsap.to('#prog',{scaleX:1,ease:'none',scrollTrigger:{scrub:.2,start:0,end:'max'}});
 /* Magnetic buttons + cursor */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){const c=$('#cur');
@@ -320,23 +307,13 @@ const rs=()=>{W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight};rs();addEve
 else{$$('#hero h1 i').forEach(i=>i.style.transform='none');$('#prog').style.display='none'}
 (function(){const hh=new Date().getHours(),T=hh<5||hh>=21?[0,'هذه الليلة']:hh<12?[3,'هذا الصباح']:hh<17?[1,'هذه الظهيرة']:[2,'هذا المساء'];$('#hr').textContent='✦ عطر '+T[1]+': '+P[T[0]].n;$('#hr').href='#p-'+P[T[0]].id;
 $('#gf').onchange=e=>{$('#gm').hidden=!e.target.checked;renderCart()};
-let k=0,L=[];const seed=[{t:'رائحة الورد في بيت جدتي حين كانت تنتظرنا عند الباب.',i:1},{t:'أول عطر أهداني إياه، وما زال المعطف يحمله.',i:0},{t:'ليلة المطر الأولى، والقهوة، وصوتك.',i:3},{t:'رقصة الزفاف الأخيرة والشموع تذوب.',i:2}];try{L=JSON.parse(localStorage.getItem('rm')||'[]')}catch(e){}
-const esc=s=>s.replace(/[<>&"]/g,c=>'&#'+c.charCodeAt(0)+';'),pk=()=>$('#mp').innerHTML=P.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===k}">${p.n}</button>`).join(''),draw=()=>{$('#mg').innerHTML=[...L,...seed].map(m=>{const p=P[m.i];return `<div class="mc" style="--a:${p.c[1]};--b:${p.c[0]}">${esc(m.t)}<small>${p.n}</small></div>`}).join('')};
-$('#mp').onclick=e=>{const x=e.target.closest('.chip');if(x){k=+x.dataset.i;pk()}};
-$('#ms').onclick=()=>{const t=$('#mt').value.trim();if(!t)return;L.unshift({t,i:k});L=L.slice(0,12);try{localStorage.setItem('rm',JSON.stringify(L))}catch(e){}$('#mt').value='';draw();window.gsap&&!RM&&gsap.from('#mg .mc:first-child',{scale:.7,opacity:0,rotate:-4,duration:1,ease:'elastic.out(1,.5)'})};pk();draw()})();
-$('#mqt').textContent='ROMANTICA ✦ العطر لغة الحب ✦ رومانتيكا ✦ ذكريات لا تُنسى ✦ '.repeat(8);
+})();
 if(!RM&&window.gsap){const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,pre=$('#pre');
 0&&gsap.timeline().from('#pre span',{opacity:0,y:30,duration:1.1,ease:'power3.out'}).to('#pre',{clipPath:'inset(0 0 100% 0)',duration:1.2,ease:'power4.inOut',delay:.3,onComplete:()=>pre.remove()});pre.remove();
 if(window.Lenis){const L=new Lenis({lerp:.085});L.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>L.raf(t*1000));gsap.ticker.lagSmoothing(0)}
 function sw(n){[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim()){f.append(t);return}const s=document.createElement('span');s.className='w';s.innerHTML='<i>'+t+'</i>';f.append(s)});c.replaceWith(f)}else if(c.nodeName!=='BR')sw(c)})}
 $$('.split').forEach(h=>{sw(h);gsap.from($$('.w>i',h),{yPercent:125,rotate:5,duration:1.5,stagger:.09,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 85%'}})});
 $$('.card').forEach((c,i)=>{c.addEventListener('mouseenter',()=>{const p=$$$[c.getAttribute('href').slice(3)];p&&0});c.addEventListener('mouseleave',()=>0);gsap.from(c,{opacity:0,y:100,rotate:i%2?2:-2,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 92%'}});if(fine){c.onmousemove=e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--mx',(px+.5)*100+'%');c.style.setProperty('--my',(py+.5)*100+'%');gsap.to(c,{rotateY:px*10,rotateX:-py*10,transformPerspective:900,duration:.5})};c.onmouseleave=()=>gsap.to(c,{rotateX:0,rotateY:0,duration:.9,ease:'elastic.out(1,.5)'})}});
-gsap.from('.ing div',{clipPath:'inset(100% 0 0 0)',duration:1.5,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'#ing',start:'top 80%'}});
-gsap.from('.art .ph',{clipPath:'inset(0 0 100% 0)',duration:1.8,ease:'expo.inOut',scrollTrigger:{trigger:'.art .ph',start:'top 85%'}});
-gsap.fromTo('#parB svg',{scale:.8},{scale:1.12,ease:'none',scrollTrigger:{trigger:'#art',scrub:true}});
-gsap.to('#mask',{scale:1.1,ease:'none',scrollTrigger:{trigger:'#intro',scrub:true}});
-gsap.fromTo('#statement h2',{scale:.8,opacity:.2},{scale:1,opacity:1,ease:'none',scrollTrigger:{trigger:'#statement',scrub:true,start:'top bottom',end:'center center'}});
-gsap.from('.scene',{opacity:0,scale:.92,duration:1.2,stagger:.15,scrollTrigger:{trigger:'#exp',start:'top 70%'}});
 if(fine){addEventListener('mousemove',e=>{const px=e.clientX/innerWidth-.5,py=e.clientY/innerHeight-.5;gsap.to('#heroBottle svg',{rotateY:px*20,rotateX:-py*10,x:px*24,duration:1.3,ease:'power3.out'});gsap.to('#pts',{x:px*-30,y:py*-20,duration:2})});
 const rg=document.body.appendChild(Object.assign(document.createElement('div'),{id:'ring'}));addEventListener('mousemove',e=>gsap.to(rg,{x:e.clientX-22,y:e.clientY-22,opacity:1,duration:.7,ease:'power3.out'}));document.addEventListener('mouseover',e=>gsap.to(rg,{scale:e.target.closest('a,button')?1.8:1,duration:.4}))}
 const sp=document.body.appendChild(document.createElement('canvas'));sp.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40';const sx=sp.getContext('2d');let M=[];const fit=()=>{sp.width=innerWidth;sp.height=innerHeight};fit();addEventListener('resize',fit);
