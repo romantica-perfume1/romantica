@@ -254,7 +254,7 @@ const cartOpen=o=>{$('#drawer').classList.toggle('open',o);$('#scrim').classList
 $('#openCart').onclick=()=>cartOpen(true);$('#closeCart').onclick=$('#scrim').onclick=()=>cartOpen(false);
 addEventListener('keydown',e=>e.key==='Escape'&&cartOpen(false));
 /* Orders -> Google Sheets: paste your Apps Script /exec URL between the quotes */
-const ORDER_URL='https://script.google.com/macros/s/AKfycbzZDNKYWvScMjml9APcnwZK-Y4QiGJaoP4gk0hW92KwBEs1zW_Le8LVHqRczLmmPjJ1RQ/exec';
+const ORDER_URL='https://script.google.com/macros/s/AKfycbzxKwBtKg_ss_E6Xf6YaWOmYolD5el3gFr8TaPjdJcQEBXuEN1aqQDAOxnhpGi0_F1gVQ/exec';
 $('#checkout').onclick=async()=>{const m=$('#msg'),btn=$('#checkout'),f=$('#of');
 if(!cart.length){m.textContent='حط برفان في السلة الأول.';return}
 if(!f.reportValidity())return;
